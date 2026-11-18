@@ -25,27 +25,27 @@ if (isset($_SESSION['state']) && $_SESSION['state'] === true) {
 </head>
 
 <body>
-    #----------------------- Barre de navigation haut -------------------------
+    <!----------------------- Barre de navigation haut ------------------------->
 
     
     <nav  id=top>
         <div id=logo>
-            <form method="post" action="ChooseDashBoard.php">
-                <button type="submit">
+            <form id="formLogo" method="post" action="ChooseDashBoard.php">
+                <button type="submit" id="logoButton">
                     <img src="../img/valBioFull.png" alt ="logo valbio" id=logoHPage>
                 </button>
             </form>
         </div>
         <div id=le_vide></div>
         <div id=user>
-            <?= $_SESSION['nomU'];
-
+            <div class="elementUser"><?= $_SESSION['nomU']:
             ?>
-            <img src="img/logo_user.webp" alt ="logo user" id=logopersonnel>
+            </div>
+            <div class="elementUser"><img src="../img/logo_user.webp" alt ="logo user" id=logopersonnel></div>
         </div>
     </nav>
 
-    #----------------------- Barre latérale avec choix des options -------------------------
+    <!----------------------- Barre latérale avec choix des options ------------------------->
 
     <div class=barre_gauche>
         <section>
@@ -61,8 +61,10 @@ if (isset($_SESSION['state']) && $_SESSION['state'] === true) {
             <p>Accéder aux dossiers</p>
         </section>
         <section>
-            <h3>Planning</h3>
-            <p>Accéder au planning complet</p>
+            <button type="submit" formaction="planningAdmin.php">
+                <span>Planning</span><br>
+                Accéder au planning complet
+            </button> 
         </section>
         <section>
             <h3>Base de données</h3>
@@ -71,14 +73,14 @@ if (isset($_SESSION['state']) && $_SESSION['state'] === true) {
     </div>
 
 
-#----------------------- Fenetre centrale -------------------------
+<!----------------------- Fenetre centrale ------------------------->
 
 
     <div class=mainpanel>
 
     </div>
 
-#----------------------- Barre de menu bas -------------------------
+<!----------------------- Barre de menu bas ------------------------->
  
     
     <nav  id=bottom>

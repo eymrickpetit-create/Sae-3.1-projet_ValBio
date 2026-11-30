@@ -1,12 +1,7 @@
 <?php
 // À placer dans le dossier Classes/ (chargé par l'autoload)
 
-class PlanningDAO
-{
-    // $pdo = ce que renvoie Bd::getInstance() (on suppose un objet PDO)
-    public function __construct(private PDO $pdo)
-    {
-    }
+class PlanningDAO extends DAO{
 
     /** Liste des chercheurs (pour le menu déroulant de l'admin) */
     public function getChercheurs(): array

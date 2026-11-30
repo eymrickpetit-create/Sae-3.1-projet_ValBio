@@ -229,3 +229,4 @@ CREATE TABLE planning (
         ON UPDATE CASCADE ON DELETE CASCADE,
     INDEX idx_planning_cher_date (NoChercheur, DatePlanning)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+

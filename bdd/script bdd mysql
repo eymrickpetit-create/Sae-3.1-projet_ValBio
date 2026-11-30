@@ -1,10 +1,6 @@
--- Création de la base de données (optionnelle)
--- CREATE DATABASE IF NOT EXISTS labo_medical CHARACTER SET utf8mb4;
--- USE labo_medical;
-
--- NB : les CHECK ne sont appliqués qu'à partir de MySQL 8.0.16 / MariaDB 10.2.1
-
--- 1. Tables sans dépendances directes
+-- ---------------------------------------------------------------------
+-- 1. Tables sans dépendances
+-- ---------------------------------------------------------------------
 CREATE TABLE prescripteur (
     NoPrecripteur INT NOT NULL AUTO_INCREMENT,
     TypePrescripteur VARCHAR(1) NOT NULL,
@@ -44,7 +40,7 @@ CREATE TABLE patient (
     ResteChargePrctPa DECIMAL(5,2),
     PRIMARY KEY (identifiantPa),
     UNIQUE KEY uq_patient_nss (NoSS),
-    -- M = homme, F = femme, E = enfant (cf. annexe 3 du sujet)
+    -- M = homme, F = femme, E = enfant
     CONSTRAINT chk_patient_sexe CHECK (SexePa IN ('M', 'F', 'E')),
     CONSTRAINT chk_patient_reste CHECK (ResteChargePrctPa IS NULL OR ResteChargePrctPa BETWEEN 0 AND 100)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -61,15 +57,24 @@ CREATE TABLE prelevement (
     PRIMARY KEY (NoPrel)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- ---------------------------------------------------------------------
+-- 2. Comptes utilisateurs (dépend de chercheur)
+--    NoChercheur : renseigné pour les comptes "chercheur", NULL sinon
+-- ---------------------------------------------------------------------
 CREATE TABLE utilisateur (
     LoginU VARCHAR(50) NOT NULL,
     MotDePasse VARCHAR(255) NOT NULL,  -- hash (password_hash en PHP), jamais en clair
     RoleUser VARCHAR(50) NOT NULL,
     NomU VARCHAR(255) NOT NULL,
-    PRIMARY KEY (LoginU)
+    NoChercheur INT NULL,
+    PRIMARY KEY (LoginU),
+    FOREIGN KEY (NoChercheur) REFERENCES chercheur(NoChercheur)
+        ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 2. Tables dépendant de lettreTarif et prelevement
+-- ---------------------------------------------------------------------
+-- 3. Tables dépendant de lettreTarif et prelevement
+-- ---------------------------------------------------------------------
 CREATE TABLE operation (
     NoOp INT NOT NULL,
     CLasseOp CHAR(1) NOT NULL,
@@ -108,8 +113,10 @@ CREATE TABLE analyseMed (
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 3. Tables dépendant de operation
--- Une norme = les standards d'une opération (H = homme, F = femme, E = enfant)
+-- ---------------------------------------------------------------------
+-- 4. Tables dépendant de operation
+--    Une norme = les standards d'une opération (H = homme, F = femme, E = enfant)
+-- ---------------------------------------------------------------------
 CREATE TABLE norme (
     NoOp INT NOT NULL,
     CLasseOp CHAR(1) NOT NULL,
@@ -127,7 +134,9 @@ CREATE TABLE norme (
     CONSTRAINT chk_norme_e CHECK (StdMinE <= StdMaxE)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 4. Tables dépendant de prescripteur et patient
+-- ---------------------------------------------------------------------
+-- 5. Tables dépendant de prescripteur et patient
+-- ---------------------------------------------------------------------
 CREATE TABLE examen (
     NoExamen INT NOT NULL AUTO_INCREMENT,
     DateOrdonnance DATE NOT NULL,
@@ -145,7 +154,9 @@ CREATE TABLE examen (
     CONSTRAINT chk_examen_cloture CHECK (DateCloture IS NULL OR DateCloture >= DateOrdonnance)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 5. Tables de liaison finales (contenir, composer, resultat, prelever)
+-- ---------------------------------------------------------------------
+-- 6. Tables de liaison (contenir, composer, resultat, prelever)
+-- ---------------------------------------------------------------------
 CREATE TABLE contenir (
     NoAnalyse INT NOT NULL,
     NoExamen INT NOT NULL,
@@ -198,3 +209,24 @@ CREATE TABLE prelever (
     FOREIGN KEY (NoExamen) REFERENCES examen(NoExamen)
         ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ---------------------------------------------------------------------
+-- 7. Distribution du travail : planning des chercheurs (par jour)
+--    Une ligne = une analyse d'un examen affectée à un chercheur un jour donné
+-- ---------------------------------------------------------------------
+CREATE TABLE planning (
+    NoPlanning INT NOT NULL AUTO_INCREMENT,
+    NoChercheur INT NOT NULL,
+    NoExamen INT NOT NULL,
+    NoAnalyse INT NOT NULL,
+    DatePlanning DATE NOT NULL,
+    PRIMARY KEY (NoPlanning),
+    UNIQUE KEY uq_planning (NoChercheur, NoExamen, NoAnalyse, DatePlanning),
+    FOREIGN KEY (NoChercheur) REFERENCES chercheur(NoChercheur)
+        ON UPDATE CASCADE ON DELETE RESTRICT,
+    -- garantit que l'analyse fait bien partie de l'examen
+    FOREIGN KEY (NoAnalyse, NoExamen) REFERENCES contenir(NoAnalyse, NoExamen)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    INDEX idx_planning_cher_date (NoChercheur, DatePlanning)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+

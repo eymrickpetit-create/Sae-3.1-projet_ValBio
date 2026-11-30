@@ -48,7 +48,7 @@ if (isset($_SESSION['state']) && $_SESSION['role']==='admin' && $_SESSION['state
     <div class=barre_gauche>
         <form method="post" >
             <input type="hidden">
-            <button type="submit" formaction="planningAdmin.php">
+            <button type="submit" formaction="Planning.php">
                 <span>Planning</span><br>
                 Accéder au planning complet
             </button> <br>

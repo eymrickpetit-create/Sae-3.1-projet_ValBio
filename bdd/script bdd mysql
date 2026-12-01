@@ -221,7 +221,8 @@ CREATE TABLE planning (
     NoAnalyse INT NOT NULL,
     DatePlanning DATE NOT NULL,
     PRIMARY KEY (NoPlanning),
-    UNIQUE KEY uq_planning (NoChercheur, NoExamen, NoAnalyse, DatePlanning),
+    -- une analyse d'un examen n'est affectée qu'une seule fois
+    UNIQUE KEY uq_planning (NoExamen, NoAnalyse),
     FOREIGN KEY (NoChercheur) REFERENCES chercheur(NoChercheur)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     -- garantit que l'analyse fait bien partie de l'examen

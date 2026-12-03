@@ -44,7 +44,7 @@ if (isset($_SESSION['state']) && $_SESSION['state'] === true) {
 
     <div class=barre_gauche>
         <form method="post">
-        <button type="submit" formaction="DossierPa.php">
+        <button type="submit" formaction="DonnePa.php">
             <span>Dossiers patients</span><br>
             Accéder aux dossiers
         </button><br>

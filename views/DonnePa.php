@@ -8,7 +8,7 @@ session_start();
 // Chargement à la demande d'un classe est automatique
 // Ou tout charger si besoin
 //loadAllClasses();
-if (isset($_SESSION['state']) && $_SESSION['role']==='admin' && $_SESSION['state'] === true) {
+if (isset($_SESSION['state']) && ($_SESSION['role']==='admin'||$_SESSION['role']==='secretaire') && $_SESSION['state'] === true) {
 
 }else {
     // Aucune session active ou utilisateur non connecté : on redirige

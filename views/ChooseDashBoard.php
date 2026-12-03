@@ -21,7 +21,7 @@ switch($user->RoleUser){
     case "admin" :
         header('Location: DashBoardAdmin.php');
         exit();
-    case "secrétaire" :
+    case "secretaire" :
         header('Location: DashBoardSecretaire.php');
         exit();
     case "chercheur" :

@@ -44,6 +44,13 @@ form{
     background: none;
 }
 
+#logoButton {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
 #bottom{
     margin:0px;
     margin-bottom: 0px;

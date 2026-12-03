@@ -1,8 +1,21 @@
 /*
     Les codes couleurs : 
         bleu des header footer : 004B79
+:root {
+    --pbgc: #F7F8FA;
+    --nbgc: #004B79;
+    --fbgc: #D9D9D9;
+}
 */
 
+img{
+    background: transparent;
+}
+
+
+.menuHome{
+    background-color: #004B79 !important;
+}
 
 
 body{
@@ -30,8 +43,26 @@ nav{
     align-items: center;
     vertical-align: middle;
 }
+.ecran{
+    display: flex;
+    gap: 20px
+}
 
-form{
+
+
+.barre_gauche{
+    width: 20%;
+    border-radius: 0%;
+    height: max-content;
+    background-color:#D9D9D9;
+}
+
+.conteneur{
+    height: max-content;
+}
+
+.mainpanel{
+    display:flex;
     align-items: center;
     justify-content: center;
     border-radius: 15px;
@@ -60,7 +91,7 @@ form{
 }
 
 #logo{
-    background: none;
+    background: transparent;
 }
 
 #logoButton{
@@ -86,6 +117,7 @@ form{
     margin: 5px;
     width: 180px;
     height: 80px;
+    background:transparent;
 }
 #logopersonnel
 {
@@ -99,16 +131,26 @@ form{
     
 }
 
+
+
+.button_left{
+    background-color: #0FB7B8;
+    border-color: none;
+    border-radius: 10;
+    width:80%;
+    height: 150px;
+}
+
 .journee {
-            border: 2px solid #34495e;
-            border-radius: 6px;
-            padding: 16px;
-            min-height: 300px;
-            background: #fff;
-        }
-        .tache {
-            border-left: 5px solid #3498db;
-            background: #eaf4fc;
-            padding: 8px 12px;
-            margin-bottom: 8px;
-        }
+    border: 2px solid #34495e;
+    border-radius: 6px;
+    padding: 16px;
+    min-height: 300px;
+    background: #fff;
+}
+.tache {
+    border-left: 5px solid #3498db;
+    background: #eaf4fc;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+ }

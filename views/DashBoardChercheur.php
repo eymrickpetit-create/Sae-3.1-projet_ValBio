@@ -28,8 +28,8 @@ if (isset($_SESSION['state']) && $_SESSION['state'] === true) {
 
     <nav  id=top>
        <div id=logo>
-            <form method="post" action="ChooseDashBoard.php">
-                <button type="submit">
+            <form class="menuHome" method="post" action="ChooseDashBoard.php">
+                <button  type="submit" >
                     <img src="../img/valBioFull.png" alt ="logo valbio" id=logoHPage>
                 </button>
             </form>
@@ -41,26 +41,26 @@ if (isset($_SESSION['state']) && $_SESSION['state'] === true) {
             <img src="../img/logo_user.webp" alt ="logo user" id=logopersonnel>
         </div>
     </nav>
+    <div class=ecran>
+        <div class=barre_gauche>
+            <form class=conteneur method="post">
+            <button class="button_left" type="submit" formaction="chercheurAnalyse.php">
+                <span>Dossiers analyses</span><br>
+                Accéder aux dossiers
+            </button><br>
+            <button class="button_left" type="submit" formaction="planningCher.php">
+                <span>Planning</span><br>
+                Accéder au planning complet
+            </button>
+        </div>
 
-    <div class=barre_gauche>
-        <form method="post">
-        <button type="submit" formaction="chercheurAnalyse.php">
-            <span>Dossiers analyses</span><br>
-            Accéder aux dossiers
-        </button><br>
-        <button type="submit" formaction="planningCher.php">
-            <span>Planning</span><br>
-            Accéder au planning complet
-        </button>
+        <div class=mainpanel>
+            <h4>Aperçu du planning d'aujourd'hui :</h4>
+            <?php
+
+            ?>
+        </div>
     </div>
-
-    <div class=mainpanel>
-        <h4>Aperçu du planning d'aujourd'hui :</h4>
-        <?php
-
-        ?>
-    </div>
-
 
     <nav  id=bottom>
         <div id=text></div>

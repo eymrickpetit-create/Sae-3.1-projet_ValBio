@@ -37,7 +37,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 } elseif (strlen($TelephonePa) !== 10) {
     $error = 'un telephone doit avoir 10 chiffres';
 } elseif (!is_numeric($ResteChargePrctPa)) {
-    $error = 'le reste a charge doit etre un nombre';
+    if($ResteChargePrctPa !== ''){
+         $error = 'le reste a charge doit etre un nombre';
+    }
 } else {
     $dao = new PatientDAO(Bd::getInstance());
     try {
@@ -59,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $ValidDroitPa,
     (float) $ResteChargePrctPa);
         $dao->insert($pa);
-        header('Location: DonneCli.php');
+        header('Location: DonnePa.php');
         exit;
     }
     }
@@ -124,6 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <option value="">-- Choisir --</option>
                 <option value="M">Masculin (M)</option>
                 <option value="F">Féminin (F)</option>
+                <option value="F">Enfant (E)</option>
             </select>
 
             <label for="NomUsagePa">Nom d'usage :</label>
@@ -133,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="text" id="AdressePa" name="AdressePa" autocomplete="off">
 
             <label for="CodePa">Code postal :</label>
-            <input type="text" id="CodePa" name="CodePa" maxlength="10" autocomplete="off">
+            <input type="text" id="CodePa" name="CodePa" maxlength="5" autocomplete="off">
 
             <label for="LocalitePa">Ville :</label>
             <input type="text" id="LocalitePa" name="LocalitePa" autocomplete="off">
@@ -152,7 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <label for="ResteChargePrctPa">Reste à charge (%) :</label>
             <input type="number" id="ResteChargePrctPa" name="ResteChargePrctPa" step="0.01" min="0" max="100" autocomplete="off">
-            <button type="submit">Créer le prescripteur</button>
+            <button type="submit">Créer le patient</button>
             <p><?= htmlspecialchars($error) ?></p>
         </form>
     </nav>

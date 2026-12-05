@@ -38,7 +38,7 @@ if (isset($_SESSION['state']) && $_SESSION['state'] === true) {
         </div>
         <div id=le_vide></div>
         <div id=user>
-            <div class="elementUser"><?= $_SESSION['nomU']:
+            <div class="elementUser"><?= $_SESSION['nomU'];
             ?>
             </div>
             <div class="elementUser"><img src="../img/logo_user.webp" alt ="logo user" id=logopersonnel></div>

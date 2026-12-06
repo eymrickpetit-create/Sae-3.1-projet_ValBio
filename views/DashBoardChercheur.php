@@ -48,14 +48,14 @@ if (isset($_SESSION['state']) && $_SESSION['state'] === true) {
                 <span>Dossiers analyses</span><br>
                 Accéder aux dossiers
             </button><br>
-            <button class="button_left" type="submit" formaction="planningCher.php">
+            <!-- planning en suspens : <button class="button_left" type="submit" formaction="planningCher.php">
                 <span>Planning</span><br>
                 Accéder au planning complet
-            </button>
+            </button> -->
         </div>
 
         <div class=mainpanel>
-            <h4>Aperçu du planning d'aujourd'hui :</h4>
+            <!-- planning en suspens : <h4>Aperçu du planning d'aujourd'hui :</h4> -->
             <?php
 
             ?>
@@ -68,6 +68,9 @@ if (isset($_SESSION['state']) && $_SESSION['state'] === true) {
                 Paramètres de l'application
             </p>
         <div id=le_vide></div>
+        <form method="post" action="logout.php" id="deco">
+            <button type="submit">Déconnexion</button>
+        </form>
     </nav>
 </body>
 </html>

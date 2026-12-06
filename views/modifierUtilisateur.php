@@ -72,11 +72,11 @@ if (isset($_POST['valider'])) {
     <div class="barre_gauche">
         <form method="post" >
             <input type="hidden">
-            <button type="submit" formaction="planningAdmin.php">
+            <!-- planning en suspens : <button type="submit" formaction="planningAdmin.php">
                 <span>Planning</span><br>
                 Accéder au planning complet
             </button>
-            <br>
+            <br> -->
             <button type="submit" formaction="AdministrationBd.php">
                 <span>Base de données</span><br>
                 Accéder aux modifications des données
@@ -113,6 +113,9 @@ if (isset($_POST['valider'])) {
                 Paramètres de l'application
             </p>
         <div id=le_vide></div>
+        <form method="post" action="logout.php" id="deco">
+            <button type="submit">Déconnexion</button>
+        </form>
     </nav>
 </body>
 </html>

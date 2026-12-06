@@ -161,3 +161,26 @@ nav{
     padding: 8px 12px;
     margin-bottom: 8px;
  }
+
+/* Bouton de déconnexion (en bas à droite de chaque page) */
+#deco{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    margin: 0;
+    z-index: 1000;
+}
+
+#deco button{
+    background-color: #F7F8FA;
+    color: #004B79;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#deco button:hover{
+    background-color: #D9D9D9;
+}

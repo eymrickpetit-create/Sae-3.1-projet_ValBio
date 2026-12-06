@@ -43,10 +43,10 @@ if (isset($_SESSION['state']) && $_SESSION['role']==='admin' && $_SESSION['state
 
     <div class=barre_gauche>
         <form method="post" >
-            <button type="submit" formaction="planningAdmin.php">
+            <!-- planning en suspens : <button type="submit" formaction="planningAdmin.php">
                 <span>Planning</span><br>
                 Accéder au planning complet
-            </button> <br>
+            </button> <br> -->
 
             <button type="submit" formaction="AdministrationBd.php">
                 <span>Base de données</span><br>
@@ -110,6 +110,9 @@ if (isset($_SESSION['state']) && $_SESSION['role']==='admin' && $_SESSION['state
                 Paramètres de l'application
             </p>
         <div id=le_vide></div>
+        <form method="post" action="logout.php" id="deco">
+            <button type="submit">Déconnexion</button>
+        </form>
     </nav>
 </body>
 </html>

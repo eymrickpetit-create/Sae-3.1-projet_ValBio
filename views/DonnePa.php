@@ -47,10 +47,10 @@ if (isset($_SESSION['state']) && ($_SESSION['role']==='admin'||$_SESSION['role']
      <div class=barre_gauche>
         <form method="post" >
             <input type="hidden">
-            <button type="submit" formaction="planningAdmin.php">
+            <!-- planning en suspens : <button type="submit" formaction="planningAdmin.php">
                 <span>Planning</span><br>
                 Accéder au planning complet
-            </button> <br>
+            </button> <br> -->
 
             <button type="submit" formaction="AdministrationBd.php">
                 <span>Base de données</span><br>
@@ -146,7 +146,7 @@ if (isset($_SESSION['state']) && ($_SESSION['role']==='admin'||$_SESSION['role']
                         <?php endforeach; ?>
                     </tbody>
                 </table>
-
+                <input type="submit" formaction= "DossierPa.php" value="dossier du patient">
                 <input type="submit" formaction="ModifierPa.php" value="modifier patient">
                 <input type="submit" formaction="CreerPa.php" value="creer patient">
                 <input type="submit" formaction="suppPa.php" value="supprimer patient">
@@ -164,6 +164,9 @@ if (isset($_SESSION['state']) && ($_SESSION['role']==='admin'||$_SESSION['role']
                 Paramètres de l'application
             </p>
         <div id=le_vide></div>
+        <form method="post" action="logout.php" id="deco">
+            <button type="submit">Déconnexion</button>
+        </form>
     </nav>
 </body>
 </html>
